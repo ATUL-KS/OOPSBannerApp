@@ -1,35 +1,67 @@
 /**
  * OOPSBannerApp
  *
- * UC2: Render OOPS as Banner using Print Statements
+ * UC6: Refactor Banner Logic into Static Helper Methods
  *
  * @author ATUL-KS
- * @version 2.0
+ * @version 6.0
  */
 
 public class OOPSBannerApp {
 
+    // Static Helper Method for O
+    public static String[] getOPattern() {
+        return new String[]{
+                "  *****   ",
+                " *     *  ",
+                " *     *  ",
+                " *     *  ",
+                " *     *  ",
+                " *     *  ",
+                "  *****   "
+        };
+    }
+
+    // Static Helper Method for P
+    public static String[] getPPattern() {
+        return new String[]{
+                " ******** ",
+                " *      * ",
+                " *      * ",
+                " ******** ",
+                " *        ",
+                " *        ",
+                " *        "
+        };
+    }
+
+    // Static Helper Method for S
+    public static String[] getSPattern() {
+        return new String[]{
+                " *******  ",
+                " *        ",
+                " *        ",
+                "  ******  ",
+                "        * ",
+                "        * ",
+                " *******  "
+        };
+    }
+
     public static void main(String[] args) {
 
-        // Line 1
-        System.out.println("  *****   " + "  *****   " + " ******** " + " *******  ");
+        String[] o = getOPattern();
+        String[] p = getPPattern();
+        String[] s = getSPattern();
 
-        // Line 2
-        System.out.println(" *     *  " + " *     *  " + " *      * " + " *        ");
+        String[] banner = new String[7];
 
-        // Line 3
-        System.out.println(" *     *  " + " *     *  " + " *      * " + " *        ");
+        for (int i = 0; i < 7; i++) {
+            banner[i] = o[i] + o[i] + p[i] + s[i];
+        }
 
-        // Line 4
-        System.out.println(" *     *  " + " *     *  " + " ******** " + "  ******  ");
-
-        // Line 5
-        System.out.println(" *     *  " + " *     *  " + " *        " + "        * ");
-
-        // Line 6
-        System.out.println(" *     *  " + " *     *  " + " *        " + "        * ");
-
-        // Line 7
-        System.out.println("  *****   " + "  *****   " + " *        " + " *******  ");
+        for (String line : banner) {
+            System.out.println(line);
+        }
     }
 }
